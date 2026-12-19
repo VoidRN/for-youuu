@@ -1,0 +1,2041 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>For Vidhi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Lora:ital,wght@0,400;1,400&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & VINTAGE PALETTE
+       ========================================================================== */
+    :root {
+      --desk-dark: #140d09;
+      --desk-mid: #23160f;
+      --desk-warm: #352116;
+
+      --parchment-light: #f3e7d0;
+      --parchment-base: #e9d7b6;
+      --parchment-aged: #d5bc92;
+      --parchment-edge: #bfa072;
+
+      --ink-deep: #2f2118;
+      --ink-soft: #4e392a;
+      --ink-faded: #755b47;
+
+      --wax-rose: #8b3e3d;
+      --wax-rose-dark: #632726;
+      --wax-highlight: #b05c5a;
+
+      --cream: #f5ead8;
+      --cream-muted: rgba(245, 234, 216, 0.72);
+      --gold-glow: rgba(235, 188, 120, 0.16);
+
+      --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --font-body: 'Lora', Georgia, serif;
+      --font-hand: 'Caveat', 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', cursive;
+
+      --ease-paper: cubic-bezier(0.22, 1, 0.36, 1);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--desk-dark);
+      color: var(--cream);
+      font-family: var(--font-serif);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+
+    /* ==========================================================================
+       ANTIQUE WALNUT DESK BACKDROP, GOLDEN-HOUR VIGNETTE & FILM GRAIN
+       ========================================================================== */
+    .desk-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 85% 70% at 50% 38%, rgba(88, 55, 34, 0.55) 0%, rgba(32, 20, 13, 0.88) 58%, rgba(12, 7, 4, 0.98) 100%),
+        repeating-linear-gradient(
+          92deg,
+          rgba(255, 224, 182, 0.015) 0px,
+          rgba(255, 224, 182, 0.015) 2px,
+          transparent 2px,
+          transparent 14px
+        ),
+        linear-gradient(160deg, #271810 0%, #190f0a 52%, #0f0906 100%);
+    }
+
+    .light-leak {
+      position: fixed;
+      inset: -10%;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 18% 15%, rgba(242, 184, 114, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 84% 82%, rgba(196, 118, 68, 0.11) 0%, transparent 48%);
+      animation: leakDrift 18s ease-in-out infinite alternate;
+    }
+
+    @keyframes leakDrift {
+      0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.85; }
+      100% { transform: translate3d(2%, -2%, 0) scale(1.05); opacity: 1; }
+    }
+
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      pointer-events: none;
+      opacity: 0.055;
+      background-image: radial-gradient(rgba(255, 240, 215, 0.55) 0.6px, transparent 0.6px);
+      background-size: 4px 4px;
+    }
+
+    #dustCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* ==========================================================================
+       MINIMAL TOP BAR (CURATE + COMING UP ROSES AUDIO)
+       ========================================================================== */
+    .top-bar {
+      position: fixed;
+      top: calc(12px + var(--safe-top));
+      left: 14px;
+      right: 14px;
+      z-index: 45;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .top-bar-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      pointer-events: auto;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(243, 231, 208, 0.24);
+      background: rgba(24, 15, 10, 0.68);
+      color: var(--parchment-light);
+      font-family: var(--font-serif);
+      font-size: 0.88rem;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.38);
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
+    }
+
+    .pill-btn:hover {
+      background: rgba(42, 26, 17, 0.84);
+      border-color: rgba(243, 231, 208, 0.42);
+    }
+
+    .pill-btn:active {
+      transform: scale(0.97);
+    }
+
+    .pill-btn svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .pill-btn.is-hidden {
+      display: none !important;
+    }
+
+    /* ==========================================================================
+       STAGE 1: OPENING SCENE — FULL-SCREEN AUTUMN LEAVES + WAX-SEALED ENVELOPE
+       ========================================================================== */
+    .stage {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.75s var(--ease-paper), visibility 0.75s ease;
+    }
+
+    .stage.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Envelope resting on the desk underneath the leaves */
+    .envelope-wrap {
+      position: relative;
+      z-index: 12;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      perspective: 1100px;
+    }
+
+    .envelope-btn {
+      position: relative;
+      width: min(82vw, 330px);
+      aspect-ratio: 1.52 / 1;
+      border: none;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      outline: none;
+      transform-style: preserve-3d;
+      transition: transform 0.55s var(--ease-paper), filter 0.4s ease;
+    }
+
+    .envelope-btn:hover {
+      transform: translateY(-4px) rotate(-0.6deg);
+    }
+
+    .envelope-btn.is-ready {
+      animation: envelopeGlow 2.8s ease-in-out infinite;
+    }
+
+    @keyframes envelopeGlow {
+      0%, 100% { filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.62)) drop-shadow(0 0 10px rgba(236, 189, 122, 0.16)); }
+      50% { filter: drop-shadow(0 20px 38px rgba(0, 0, 0, 0.68)) drop-shadow(0 0 24px rgba(236, 189, 122, 0.36)); }
+    }
+
+    .env-body {
+      position: absolute;
+      inset: 0;
+      border-radius: 4px;
+      background:
+        radial-gradient(circle at 22% 18%, rgba(255, 248, 232, 0.45), transparent 55%),
+        radial-gradient(circle at 80% 85%, rgba(132, 92, 54, 0.25), transparent 52%),
+        linear-gradient(145deg, #ead8b8 0%, #dfc499 52%, #cca978 100%);
+      border: 1px solid rgba(114, 78, 45, 0.45);
+      box-shadow:
+        inset 0 0 28px rgba(108, 72, 38, 0.25),
+        0 18px 38px rgba(0, 0, 0, 0.62);
+      overflow: hidden;
+    }
+
+    /* Subtle paper folds inside envelope */
+    .env-pocket-left,
+    .env-pocket-right,
+    .env-pocket-bottom {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .env-pocket-left {
+      background: linear-gradient(135deg, rgba(118, 81, 48, 0.16) 0%, transparent 45%);
+      clip-path: polygon(0 0, 52% 52%, 0 100%);
+    }
+
+    .env-pocket-right {
+      background: linear-gradient(225deg, rgba(118, 81, 48, 0.16) 0%, transparent 45%);
+      clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+    }
+
+    .env-pocket-bottom {
+      background: linear-gradient(0deg, rgba(128, 89, 52, 0.24) 0%, rgba(234, 216, 184, 0.2) 65%);
+      clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+      border-top: 1px solid rgba(118, 81, 48, 0.18);
+    }
+
+    .env-address {
+      position: absolute;
+      bottom: 16%;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-family: var(--font-hand);
+      font-size: clamp(1.85rem, 6.2vw, 2.35rem);
+      color: var(--ink-deep);
+      letter-spacing: 0.03em;
+      text-shadow: 0 1px 0 rgba(255, 248, 232, 0.45);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    /* Top triangular flap with 3D open animation */
+    .env-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 58%;
+      transform-origin: top center;
+      transform: rotateX(0deg);
+      transition: transform 0.85s var(--ease-paper);
+      z-index: 5;
+      backface-visibility: visible;
+    }
+
+    .env-flap::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #efe0c4 0%, #dfc396 80%, #cfa976 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      filter: drop-shadow(0 5px 7px rgba(48, 28, 14, 0.28));
+    }
+
+    .envelope-btn.is-opening .env-flap {
+      transform: rotateX(-168deg);
+    }
+
+    /* Muted-rose wax seal */
+    .wax-seal {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      width: 52px;
+      height: 52px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      z-index: 7;
+      background: radial-gradient(circle at 34% 30%, var(--wax-highlight) 0%, var(--wax-rose) 48%, var(--wax-rose-dark) 100%);
+      box-shadow:
+        0 5px 12px rgba(28, 12, 8, 0.55),
+        inset 0 2px 4px rgba(255, 214, 210, 0.25),
+        inset 0 -3px 6px rgba(48, 14, 14, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .wax-seal::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border-radius: 50%;
+      border: 1px solid rgba(248, 210, 206, 0.26);
+    }
+
+    .wax-seal-monogram {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.28rem;
+      color: rgba(246, 224, 218, 0.84);
+      text-shadow: 0 1px 2px rgba(42, 12, 12, 0.65);
+    }
+
+    .envelope-btn.is-opening .wax-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(1.25);
+    }
+
+    /* Rising parchment preview slip inside envelope */
+    .env-letter-slip {
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      top: 14%;
+      height: 76%;
+      border-radius: 3px;
+      background: linear-gradient(180deg, #f5ead4 0%, #e7d4b1 100%);
+      box-shadow: 0 -2px 10px rgba(42, 24, 10, 0.25);
+      z-index: 2;
+      transform: translateY(0);
+      transition: transform 0.85s var(--ease-paper) 0.18s;
+    }
+
+    .envelope-btn.is-opening .env-letter-slip {
+      transform: translateY(-48%);
+    }
+
+    .tap-to-open-hint {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1rem;
+      letter-spacing: 0.06em;
+      color: var(--parchment-light);
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+    }
+
+    .tap-to-open-hint.is-visible {
+      opacity: 0.92;
+      transform: translateY(0);
+    }
+
+    /* Full-screen interactive autumn leaves canvas */
+    #leavesCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      z-index: 20;
+      touch-action: none;
+      cursor: grab;
+      transition: opacity 0.8s ease;
+    }
+
+    #leavesCanvas:active {
+      cursor: grabbing;
+    }
+
+    #leavesCanvas.is-pass-through {
+      pointer-events: none;
+    }
+
+    /* Opening poetic whispers floating above the leaves */
+    .opening-whisper-top {
+      position: fixed;
+      top: calc(64px + var(--safe-top));
+      left: 20px;
+      right: 20px;
+      z-index: 25;
+      text-align: center;
+      pointer-events: none;
+      transition: opacity 0.6s ease;
+    }
+
+    .opening-whisper-top p {
+      display: inline-block;
+      font-family: var(--font-hand);
+      font-size: clamp(1.55rem, 5.4vw, 2.05rem);
+      color: var(--parchment-light);
+      text-shadow: 0 2px 14px rgba(10, 5, 2, 0.92), 0 0 26px rgba(18, 9, 4, 0.85);
+      background: rgba(18, 10, 6, 0.34);
+      padding: 4px 16px;
+      border-radius: 999px;
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+    }
+
+    .opening-whisper-bottom {
+      position: fixed;
+      bottom: calc(22px + var(--safe-bottom));
+      left: 20px;
+      right: 20px;
+      z-index: 25;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .brush-hint {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.98rem;
+      color: var(--parchment-light);
+      letter-spacing: 0.04em;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
+      background: rgba(16, 9, 5, 0.42);
+      padding: 4px 14px;
+      border-radius: 999px;
+      transition: opacity 0.5s ease;
+    }
+
+    .clear-leaves-link {
+      pointer-events: auto;
+      background: none;
+      border: none;
+      border-bottom: 1px solid rgba(243, 231, 208, 0.35);
+      color: rgba(243, 231, 208, 0.68);
+      font-family: var(--font-serif);
+      font-size: 0.84rem;
+      letter-spacing: 0.04em;
+      padding: 2px 4px;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 0.7s ease, color 0.2s ease;
+    }
+
+    .clear-leaves-link.is-visible {
+      opacity: 1;
+    }
+
+    .clear-leaves-link:hover {
+      color: var(--parchment-light);
+    }
+
+    /* ==========================================================================
+       STAGE 2: MULTI-PAGE HANDWRITTEN PARCHMENT LETTERBOOK
+       ========================================================================== */
+    .letterbook-stage {
+      padding: calc(56px + var(--safe-top)) 12px calc(14px + var(--safe-bottom));
+      justify-content: space-between;
+    }
+
+    .book-viewport {
+      position: relative;
+      width: 100%;
+      max-width: 580px;
+      flex: 1;
+      min-height: 0;
+      margin: 4px auto 10px;
+      perspective: 1800px;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+    }
+
+    /* Subtle stacked pages depth underneath */
+    .book-stack-shadow {
+      position: absolute;
+      inset: 5px 6px -5px 6px;
+      border-radius: 5px 10px 10px 5px;
+      background: linear-gradient(145deg, #cbb086 0%, #b59568 100%);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.68);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .book-stack-shadow::after {
+      content: "";
+      position: absolute;
+      inset: 4px 4px -4px 4px;
+      border-radius: 5px 10px 10px 5px;
+      background: #9f7e54;
+      z-index: -1;
+    }
+
+    /* Parchment sheet styling */
+    .parchment-sheet {
+      position: absolute;
+      inset: 0;
+      border-radius: 4px 10px 10px 4px;
+      background:
+        radial-gradient(ellipse at 16% 12%, rgba(255, 250, 238, 0.52) 0%, transparent 50%),
+        radial-gradient(ellipse at 86% 88%, rgba(164, 121, 74, 0.24) 0%, transparent 55%),
+        linear-gradient(90deg, rgba(112, 76, 42, 0.16) 0%, transparent 6%, transparent 96%, rgba(112, 76, 42, 0.12) 100%),
+        linear-gradient(165deg, var(--parchment-light) 0%, var(--parchment-base) 54%, var(--parchment-aged) 100%);
+      border: 1px solid rgba(126, 89, 54, 0.36);
+      box-shadow:
+        inset 0 0 36px rgba(124, 86, 48, 0.22),
+        inset 10px 0 18px rgba(96, 62, 32, 0.12),
+        0 14px 34px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform-origin: left center;
+      will-change: transform;
+    }
+
+    /* Subtle horizontal paper crease */
+    .parchment-sheet::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(110, 76, 44, 0.12) 20%, rgba(110, 76, 44, 0.12) 80%, transparent);
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    /* Dynamic 3D turn shadow overlay */
+    .sheet-turn-shadow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 6;
+      opacity: 0;
+      background: linear-gradient(90deg, rgba(22, 12, 6, 0.42) 0%, rgba(22, 12, 6, 0.12) 45%, transparent 100%);
+    }
+
+    .sheet-under {
+      z-index: 2;
+    }
+
+    .sheet-active {
+      z-index: 4;
+      touch-action: pan-y;
+    }
+
+    .sheet-body {
+      position: relative;
+      z-index: 4;
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      padding: clamp(20px, 5vw, 34px) clamp(18px, 5.4vw, 34px) 16px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(117, 91, 71, 0.32) transparent;
+    }
+
+    .sheet-body::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .sheet-body::-webkit-scrollbar-thumb {
+      background: rgba(117, 91, 71, 0.32);
+      border-radius: 99px;
+    }
+
+    .sheet-footer {
+      position: relative;
+      z-index: 4;
+      padding: 8px clamp(18px, 5.4vw, 34px) 12px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.9rem;
+      color: var(--ink-faded);
+      border-top: 1px solid rgba(124, 92, 67, 0.14);
+      flex-shrink: 0;
+    }
+
+    /* Handwritten Letter Typography */
+    .letter-paragraphs {
+      font-family: var(--font-hand);
+      font-size: clamp(1.32rem, 4.4vw, 1.54rem);
+      line-height: 1.5;
+      color: var(--ink-deep);
+      letter-spacing: 0.01em;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .letter-section-heading {
+      font-family: var(--font-serif);
+      font-size: clamp(0.92rem, 3.1vw, 1.08rem);
+      font-weight: 600;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-bottom: 14px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(124, 92, 67, 0.24);
+    }
+
+    .letter-paragraphs p {
+      margin-bottom: 13px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .letter-paragraphs p:last-child {
+      margin-bottom: 4px;
+    }
+
+    /* ==========================================================================
+       FINAL PAGE (PAGE 11) — VINTAGE POLAROID VIDEO FRAME + CLOSING NOTE
+       ========================================================================== */
+    .final-page-content {
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 6px 0 10px;
+      animation: settleIn 0.85s var(--ease-paper);
+    }
+
+    @keyframes settleIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .final-polaroid {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      background: #f6efe2;
+      padding: 11px 11px 20px;
+      border-radius: 3px;
+      box-shadow:
+        0 14px 30px rgba(42, 24, 10, 0.34),
+        0 2px 6px rgba(42, 24, 10, 0.2);
+      border: 1px solid rgba(255, 250, 240, 0.88);
+      transform: rotate(-1.1deg);
+    }
+
+    /* Archival masking tape corners */
+    .final-polaroid::before,
+    .final-polaroid::after {
+      content: "";
+      position: absolute;
+      width: 50px;
+      height: 15px;
+      background: rgba(232, 212, 174, 0.66);
+      border: 1px solid rgba(164, 134, 92, 0.26);
+      box-shadow: 0 1px 3px rgba(32, 18, 8, 0.14);
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .final-polaroid::before {
+      top: -6px;
+      left: 16px;
+      transform: rotate(-13deg);
+    }
+
+    .final-polaroid::after {
+      top: -6px;
+      right: 16px;
+      transform: rotate(11deg);
+    }
+
+    .final-video-frame {
+      position: relative;
+      width: 100%;
+      background: #1b120c;
+      border-radius: 2px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 200px;
+      max-height: 48dvh;
+    }
+
+    .final-video-frame video {
+      width: 100%;
+      max-height: 48dvh;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      background: #140d09;
+    }
+
+    .video-controls-bar {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, rgba(16, 9, 5, 0.3) 0%, rgba(16, 9, 5, 0.08) 100%);
+      transition: opacity 0.25s ease;
+    }
+
+    .video-controls-bar.is-playing {
+      opacity: 0;
+    }
+
+    .final-video-frame:hover .video-controls-bar.is-playing {
+      opacity: 1;
+    }
+
+    .video-play-btn {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 1px solid rgba(244, 228, 200, 0.68);
+      background: rgba(24, 14, 9, 0.7);
+      color: var(--parchment-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .video-play-btn:hover {
+      transform: scale(1.06);
+      background: rgba(42, 24, 15, 0.86);
+    }
+
+    .video-play-btn svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+    }
+
+    .video-mute-btn {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(244, 228, 200, 0.45);
+      background: rgba(22, 13, 8, 0.74);
+      color: var(--parchment-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 3;
+    }
+
+    .video-mute-btn svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.7;
+    }
+
+    .unexposed-plate {
+      width: 100%;
+      min-height: 210px;
+      padding: 22px 16px;
+      background: radial-gradient(circle at 50% 45%, rgba(78, 56, 38, 0.38) 0%, rgba(28, 19, 14, 0.96) 100%);
+      border: 1px dashed rgba(239, 227, 203, 0.28);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+    }
+
+    .unexposed-plate svg {
+      width: 28px;
+      height: 28px;
+      stroke: rgba(239, 227, 203, 0.65);
+      fill: none;
+      stroke-width: 1.3;
+    }
+
+    .unexposed-plate-text {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.94rem;
+      color: rgba(239, 227, 203, 0.8);
+      line-height: 1.45;
+    }
+
+    .unexposed-plate-text code {
+      font-style: normal;
+      font-size: 0.82rem;
+      color: rgba(239, 227, 203, 0.68);
+    }
+
+    .polaroid-bottom-note {
+      margin-top: 14px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .polaroid-closing-line {
+      font-family: var(--font-hand);
+      font-size: clamp(1.3rem, 4.3vw, 1.52rem);
+      line-height: 1.35;
+      color: var(--ink-deep);
+    }
+
+    .polaroid-signature {
+      font-family: var(--font-hand);
+      font-size: clamp(1.48rem, 4.8vw, 1.75rem);
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+
+    .fold-back-btn {
+      margin-top: 2px;
+      background: none;
+      border: none;
+      border-bottom: 1px solid rgba(92, 61, 40, 0.4);
+      color: var(--ink-faded);
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.92rem;
+      padding: 2px 4px;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       BOTTOM NAVIGATION BAR
+       ========================================================================== */
+    .book-nav {
+      width: 100%;
+      max-width: 580px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 2px 4px;
+      flex-shrink: 0;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(243, 231, 208, 0.24);
+      background: rgba(24, 15, 10, 0.72);
+      color: var(--parchment-light);
+      font-family: var(--font-serif);
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: opacity 0.2s ease, background 0.2s ease, transform 0.16s ease;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      background: rgba(44, 28, 18, 0.88);
+    }
+
+    .nav-btn:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.3;
+      cursor: default;
+    }
+
+    .nav-btn svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+    }
+
+    .nav-counter {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.92rem;
+      color: var(--cream-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: calc(20px + var(--safe-bottom));
+      left: 50%;
+      transform: translate(-50%, 16px);
+      z-index: 95;
+      background: rgba(28, 17, 11, 0.94);
+      border: 1px solid rgba(243, 231, 208, 0.3);
+      color: var(--parchment-light);
+      font-family: var(--font-serif);
+      font-size: 0.9rem;
+      padding: 8px 16px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @media (min-width: 760px) {
+      .book-viewport,
+      .book-nav {
+        max-width: 640px;
+      }
+      .final-polaroid {
+        max-width: 450px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Antique walnut desk & ambient atmosphere -->
+  <div class="desk-backdrop" aria-hidden="true"></div>
+  <div class="light-leak" aria-hidden="true"></div>
+  <canvas id="dustCanvas" aria-hidden="true"></canvas>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Minimal Top Bar (Audio Pill Only) -->
+  <header class="top-bar" style="justify-content: flex-end;">
+    <div class="top-bar-group">
+      <button id="audioToggleBtn" class="pill-btn" type="button" aria-pressed="false" aria-label="Toggle Coming Up Roses">
+        <svg id="audioIconMuted" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        <svg id="audioIconPlaying" viewBox="0 0 24 24" style="display:none;"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        <span id="audioLabel">♪ Coming Up Roses</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- STAGE 1: FULL-SCREEN AUTUMN LEAVES & WAX-SEALED ENVELOPE -->
+  <section id="openingStage" class="stage" aria-label="Memory Box Opening">
+    <div id="openingWhisperTop" class="opening-whisper-top">
+      <p id="openingMessageEl">I kept a few pieces of us here...</p>
+    </div>
+
+    <div class="envelope-wrap">
+      <button id="envelopeBtn" class="envelope-btn" type="button" aria-label="Open letter for Vidhi">
+        <div class="env-body">
+          <div class="env-letter-slip"></div>
+          <div class="env-pocket-left"></div>
+          <div class="env-pocket-right"></div>
+          <div class="env-pocket-bottom"></div>
+          <div id="envelopeLabelEl" class="env-address">Vidhi</div>
+        </div>
+        <div class="env-flap"></div>
+        <div class="wax-seal">
+          <span class="wax-seal-monogram">V</span>
+        </div>
+      </button>
+      <div id="tapToOpenHint" class="tap-to-open-hint">Tap to open</div>
+    </div>
+
+    <canvas id="leavesCanvas" aria-label="Autumn leaves covering the envelope"></canvas>
+
+    <div class="opening-whisper-bottom">
+      <div id="openingHintEl" class="brush-hint">Brush the leaves aside...</div>
+      <button id="clearLeavesBtn" class="clear-leaves-link" type="button">Clear leaves</button>
+    </div>
+  </section>
+
+  <!-- STAGE 2: MULTI-PAGE HANDWRITTEN PARCHMENT LETTERBOOK -->
+  <main id="letterbookStage" class="stage letterbook-stage is-hidden" aria-label="Handwritten Letter">
+    <div id="bookViewport" class="book-viewport">
+      <div class="book-stack-shadow" aria-hidden="true"></div>
+
+      <!-- Underneath sheet revealed during 3D page peel -->
+      <article id="underSheet" class="parchment-sheet sheet-under" aria-hidden="true">
+        <div id="underSheetBody" class="sheet-body"></div>
+        <div id="underSheetFooter" class="sheet-footer"></div>
+      </article>
+
+      <!-- Active interactive sheet -->
+      <article id="activeSheet" class="parchment-sheet sheet-active">
+        <div id="sheetTurnShadow" class="sheet-turn-shadow"></div>
+        <div id="activeSheetBody" class="sheet-body"></div>
+        <div id="activeSheetFooter" class="sheet-footer"></div>
+      </article>
+    </div>
+
+    <nav class="book-nav" aria-label="Letter page navigation">
+      <button id="prevPageBtn" class="nav-btn" type="button" aria-label="Previous page">
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+        <span>Prev</span>
+      </button>
+      <div id="navCounter" class="nav-counter">1 / 11</div>
+      <button id="nextPageBtn" class="nav-btn" type="button" aria-label="Next page">
+        <span>Next</span>
+        <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </nav>
+  </main>
+
+  <div id="toastEl" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Multi-source Audio Element (No Autoplay) -->
+  <audio id="bgAudio" preload="metadata">
+    <source src="coming_up_roses_outro.mp3" type="audio/mpeg" />
+    <source src="song.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ==========================================================================
+         CONFIG — MEDIA SOURCES, AUDIO LOOPING & VERBATIM LETTER CONTENT
+         ========================================================================== */
+      const CONFIG = {
+        videoSources: ["VID_20260915_112513762.mp4", "video.mp4"],
+        audioSources: ["coming_up_roses_outro.mp3", "song.mp3"],
+        audioTitle: "Coming Up Roses",
+        audioLoopStart: 0,
+        audioLoopEnd: 0,
+        openingMessage: "I kept a few pieces of us here...",
+        openingHint: "Brush the leaves aside",
+        envelopeLabel: "Vidhi",
+        pages: [
+          {
+            heading: "MY FAVOURITE PERSON 💗",
+            paragraphs: [
+              "Hyyyy jaanuuu",
+              "idfk where to start how to start thisss Theres literally sooo muchch I wanna tell youu nd somehow ik tht whtvv I write is never gonna be enough to explain how much youu mean to me how much you matter to me how much loveeee I have for youuu but for now m just gonna tryy😭😭👉👈 And ikik I might end up repeating myself again and again and probably write the same thing in ten diff ways agrhr iskdkkd I jusyy simply refuse to shut up when its abt youuu 😭",
+              "LIKE AGRHRHRHR WHAT DO YOU EXPECT ME TO DO WHEN I HAVE THE PRETTIEST GIRL EVER AS MY GIRLFRIEND??? HOW AM I SUPPOSED TO ACT NORMAL ABOUT THAT??? 😭😭",
+              "I wish I could just take my brain and my heart out and hand them to you for a few minutes agrhr like frrr I wish you could see what goes on in here when its about you every lil thought every memory every smile tht appears out of nowhere because somrtg reminded me of you maybe then you will understand y you mean sooomuch to me maybe you will finally see just how much of my world has quietly become yours now how much space you take up in me \nI dontt think you relaise the place you take in my lifeee 😭🫂"
+            ]
+          },
+          {
+            heading: "YOUUUU. OUT OF EVERYONE",
+            paragraphs: [
+              "Vidhiii do you ever just stop for a sec and think abt the fact that we are actually in each others lifes??? Like genuinely think about it 😭😭 out of all the people in this world all the random conversations tht could hve happened all the people we could have met all the diff directions our lives could hv gone in somehow we found each other 😭😭 agrhr like damnn destiny nd that too on discordd???😭",
+              "AND I STILL THINK THATS SOOO0 FUCKING BEAUTIFUL arghhh cuz look at you LOOK AT YOUUUU. 😭💗",
+              "there wass a time when I didnt even know ur voice ur laugh ur expressions ur little habits the way you say certain things the wayy u speak the way you get excited abt something the way u laugh the way u smilee or the way you look at me , there was a time when you were just another person somewhere in this massivee world living your own life completely unaware i existedd or tht u existedd in my lyf 😭 nd now here you are my favvv person the girl I want to tell everything tooo the person I look for when smtgg happens the person I want to run back to when the world feels too much the person whose presence makes me feel like i dont have to be anywhere else nd never want to",
+              "HOWWWW TF DID I GET SO FUCKING LUCKYYYY?",
+              "I dntt think I woll ever stawp finding it special tht I get to knw you like this that I get to hear abt ur day know your thoughts make memories with you call you my jaannuuu nd have all these lil pieces of your life become familiar to me a whole fckingg new city feel familiar to me 😭😭"
+            ]
+          },
+          {
+            heading: "THE WAY I SEE YOU, MY PRETTIEST GIRL ♡",
+            paragraphs: [
+              "JAANUUUUUUU CAN WE PLEASE TALK ABOUT HOW PRETTY YOU ARE FOR A SECOND????? LIKE ACTUALLY HOW DARE YOU/UU WHO GAVE YOU THE PERMISSION TO BE THIS PRETTYYY??? HUHHH 😭😭💗",
+              "I sometimes I dntt even know where to look when I am with youu cuzz theres justt smsmsm abt ur face tht I want to take in and its not even smtgg I can explain by naming one feature and calling it myy favvv your eyes?? yesss itss the way the look its the way they hold sooo many diff expressions the way they look when you r excited the way they soften when youre being affectionate the way they change when you r annoyed the wayy youuu look at me when we are together arghhh 😭😭😭idkdkdk",
+              "And your smilee??? OHHHHGAWDDD tht smileee 😭 uff",
+              "theres smtgg abt seeing youu smile in front of me tht I dnttt think a photograph could ever properly explain Its not just the shape of it or how pretty it looks Its the feeling of knowing tht I m right there getting to witness it right infront of youu close to you especially tht smile you have when we meet 😭😭 that little moment when I get to see you after missing youu for soo long nd suddenly all the time spent apart feels like it was leading to that one momentt",
+              "And argrhrh the wayy youu blushhhh ARGRHRHRHR 😭",
+              "The wayy ur cheeks change the way you react when you are shy the way youu sometimes try to hide it 😭 I notice these things loveeee I notice more than you probably think I doo"
+            ]
+          },
+          {
+            heading: "",
+            paragraphs: [
+              "I love your face when you are talking your expressions when you are trying to explain smtgg the lil movements youuu make without realising the way your hair flowss the way you look when youvare sleepy agrrgrhhr idkkidkfkfkf 😭😭😭😭",
+              "I love the details that make you recognisably YOUUUU",
+              "You could be sleepy tired messyhaired wearing anyy clothes or none 😋 doing absolutely ntggg nd YOU WILL STILL BE THE PRETTIESSSTTST GUURLLLL TO ME",
+              "and its not just your appearance either theres a whole other kind of beauty in the way you exist in your voice your thoughts yourbreactions the way you get carried away while talking abtt smtgg the way you laugh the way you see things agrhh",
+              "yk Sometimes I wish I could show you wattt I see when I look at youuu not just through a camera not just through a mirror but through all the affection I have for youuu I wish you could see yourself in those ordinary little moments when you are not even aware that I  am looking thenn I think you woudld finally understand why I find youuuu sooo fckinggg beautiful",
+              "BUTT YOUUU AREEE THEE PRETTIESTST ONE TO EXISSTT I SWEARR UDFKFK HOWW MUCHH BEAUTFIULLL U AREEEE 😭😭😍",
+              "I want pictures of us where we are both laughing nd neither of uss is looking at the camera I want blurry pics random pictures , pictures where we are doing absolutely ntggg interesting. I want photographs that might look ordinary but will bring bckkk an entire day to uss",
+              "I want to remember you in every version of yourself.",
+              "AARFRGRHR IDKDDIDK I WANNA KEEP FALLING IN LOVE WITH ALL THE VERSIONS OF YOUUU 😭💗"
+            ]
+          },
+          {
+            heading: "THERES SO MUCH MORE TO YOU THAN WHAT THE EYES CAN SEE",
+            paragraphs: [
+              "theress soo much of a person exists beyond wattt anyone can see Ik your face. I know how pretty you are but I also want to know every little corner of your mind that you feel like sharing with me I wanna know wat goes through ur head when youre quiet wat makes youu randomly happyyy wattt kind of things you think abt before falling asleep watt makes you feel understood wwat makes you feel appreciated wat things you find beautiful tht other people might walk right past I wanna hear ur stories even the ones you hve told me before I wanna knw the things tht happened at work the random people you encountered the silly things thtt made youuu laugh the things tht annoyed you I wanna know abt the things you dont consider impp enough to tell anyone",
+              "I dnt think there is such a thing as an unimportant part of your day when it comes from youu",
+              "I love the way we can talk about smtggg completely serious nd somehow end up talking absolute nonsense I love when a conversation takes the most unexpected turn nd suddenly we are both laughing abtt smg tht wouldnt even make sense to anyone else I love when you get excited abt things When we make plans imagine our meets talk about places we wanna visit food we wanna try things we wanna do I love how even talking abt something tht hasnt happened yet can make me look forward to it soooo much😭😭 I love the random affection the little names the arguments argrhh idk yrr I want more of it sooso much more of it",
+              "I want to keep discovering moree abt you I want to meet the versions of you tht life hasnt even introduced to you I want to watch you change ur mind abtt things develop new interests chase new dreams become more confident learn new things nd grow into whoever you want to be 🫂 \nI hope I get to know you for a veryy very long time jaanuuu",
+              "I WANNA KNOW YOUUU VIDHIII ALL THE LITTLE THINGS ALL THE RANDOM THINGS ALL THE THINGS THAT MAKE YOU YOUUUUU\nAnd I hope I get to keep doing that for the rest of my life"
+            ]
+          },
+          {
+            heading: "YOU'RE MY BEST FRIEND TOO, JAANUUU",
+            paragraphs: [
+              "something I really want you to understand is that I love being your boifren but I also love being someone you can simply be yourself with I want us to be a place where we can be silly weird sleepy excited confused curious nd completely ordinary too which we aree 😭",
+              "I wanna be the person youu share ur excitement witt when something good happens The person you can come to when something goes wrong the person you can disagree with laugh with nd talk to about literally anything I wanna hear abt the things you care about I wanna listen to you talk abt smtgg you love nd watch the way your whole energy changes when you are excited I wanna learn things from youu I wanna have conversations where we disagree abt something nd spend minutes arguing about it I wanna knw ur opinions even the ones that are completely diff from mine I wanna understand why you think the way you doo nd I want you to feel free with me",
+              "Pleasee dnt ever feel like youu have to filter every single thing youu say cuzz you are worried abtt how i will react uou you dont have to pretend you are okay when you are not you dnt have to hide your sadness your anger your opinions or the things you find difficult to explain\nIf something is on your mind tell me if something I do bothers you tell me If I say something that hurts you please tell me that too If you want me to change something I want to know If you dont like something I want to understand if something feels heavy we can talk about it",
+              "I dnt want you to feel like you need to carry things alone just because you dnt know how I will react I want to be someone you can be honest with even when the conversation isnt easy nd I hope I can keep making you laugh I hope I can be someone you enjoy spending time with someone you can have fun with someone who makes ordinary days a little less ordinary",
+              "I dont just want to be the person who says he lovess youu I want to be the person you actually enjoy having in your life"
+            ]
+          },
+          {
+            heading: "",
+            paragraphs: [
+              "m sorry for the times I mess up your mood for the times I say things you dnt like for the times I irritate you for the times I let my thoughts get ahead of me nd end up making things more difficult than they needed to be ik sometimes I overthink sometimes my insecurities or jealousy get the better of me aometimes I struggle with trusting completely nd I dnt always know how to handle those feelings properly nd sometimes instead of communicating what I'm actually feeling I end up saying something in a way tht u might not like\nI am not proud of those moments loveee\nI dnt want you to feel like you have to be careful around me please dnt stop sharing things with me cuz I wll keep bringing them up I dnt want you to start hiding parts of your life or keeping things to yourself just to avoid an uncomfortable conversation with me",
+              "please talk to me I might not always get it right immediately nd I might need a little time to understand something but I dnt want to dismiss wat you're feeling m sorry for the moments when my way of expressing something has been different from what I actually wanted you to understand I never want you to mistake my overthinking for a lack of love or my insecurities for a desire to control you hehheeidkdk i lovee eyouu sooo much jaanuuu \nI promise I will try to be more mindful of the way I speak the way I react and the way I handle things that bother me"
+            ]
+          },
+          {
+            heading: "",
+            paragraphs: [
+              "ykw I'm shit scared of losing you jaanuu",
+              "I dnt think you realise how much the thought of a life without you hurts me sometimes it crosses my mind nd I genuinely dnt even know what to do with tht feeling I dnt want to imagine a future where I dnt get to tell you about my day where I dont get to hear your voice where I dont get to see that smile where youre not the person I get to share all these little things with",
+              "I dont want to lose what we have",
+              "I dont want us to become strangers after knowing each other sooo deeply I dont want a day to come when we have all these memories and no longer get to make new ones I dont want to look at old photographs and only be able to miss tht I want more memories Vidhiii smmsm want more yearsss i want my fcking life with youu",
+              "yesss sometimes I get scared Sometimes I overthink things sometimes I need reassurance sometimes I dnt know how to put watt m feeling into words without making it sound heavier than I intended \ni dnt wanna loose tyou ever dnt leave me pleasee if theres anytg ttm talk it out tell me dnt go silent or disappear again everr i dnt wanna loose u love i really dont"
+            ]
+          },
+          {
+            heading: "",
+            paragraphs: [
+              "ARGRHHHH JAANUUU I FUCKING MISS YOU\nnd I dont even know how to explain this properly but I swear I start missing you the second we Are not together Its like my mind hasnt even caught up with the fact that we just met and its already thinking about the next time I will get to see youu 😭😭 I'll be travelling back after meeting youuu nd I'll already be thinking abt when we are meeting again I wll hear a song see something pass a place notice something random and my first thought will be about youuu agrh idfkk those last momets are soo fcking hard idk 😭 its so hard to go away from you yrr i justt want too stayy close to you idkfkf i miss ur presence i want more time with youu i want more time withh youuu i fcking miss ur touch ur scent idkkk \nI want the day when missing you doesnt have to end with a screen a call or a goodnight message I want to be able to just lok beside me nd see you 😭 idkkkk maybe thats one of the biggest things I want from life now",
+              "My jaanuuuu if theres one thing I could make sure you never forget its thtt you are so deeply loved",
+              "I love that I get to call youu mineee",
+              "MY JAAANUUUU 😭💗",
+              "DO YOU UNDERSTAND HOW HAPPY THAT MAKES ME SOMETIMES????LIKEE AGRHRHRH IDKDKK\nI GET TO CALL THE PRETTIEST GIRL EVER MY GIRLFRIEND😭😭 I GET TO LOVEEE YOUYU CALL YOU JAANUUU TELL YOU I MISS YOUU MAKE PLANS WITH YOU ND DREAM ABTT ALL THE THINGS WE COULD DO TOGETHER AGRHRHRHR I LOVE YOUU SOOSOSOO MUCH ITS ACTUALLY UNFAIR 😭💗",
+              "nd I hope you feel loved in ways that go beyond these words I hope you never feel like you have to ques whether you matter to meE LOVEE\nYoUuu doo moore than ikk how to put into words"
+            ]
+          },
+          {
+            heading: "",
+            paragraphs: [
+              "I WANT TO SPEND MY LIFE WITH YOU JAANUUUU not just the exciting parts The actual life the boring days the tiring days the beautiful days the unexpected ones all of it idkd I want to look back years from now nd think how we really got to live all those little moments together nd AGRHRHRHR I WILLL STILL BE SOOO FUCKING IN LOVE WITH YOU EVENN WHENN YEARS HAVE PASSED 😭💗",
+              "Idkkkkk I feel like I hve written sm nd theres still sm left 😭 idkdkkd I could genuinely sit here nd write abt you for hours I could fill page after page with things I adore memories I keep replaying argrh i lovee you soo much jaanuu more than any words any letters any paras could ever explainn aghr idkk sooo muchhh idkk how to explaiannn",
+              "Idk watt every page of our future will look like but ik I want to keep writing it with youuu\nnd if I get to choose I'd choose a lifetime of getting to know youuu loving youuu laughing with youuu growing with you and coming back to you at the end of every day 💗🫂",
+              "I LOVEEE YOUUU SOOO FUCKING MUCH VIDHIHUU.",
+              "More than these pages can hold more than all these words can explain nd I hope I get a lifetime to show you the rest",
+              "HYYYYY JAANUUUUUUU 💗💋"
+            ]
+          }
+        ],
+        finalPage: {
+          closingLine: "Yours with a heart that has found its favourite person in youuu",
+          signature: "Aryan ♡"
+        }
+      };
+
+      /* ==========================================================================
+         SAFE STORAGE HELPERS (SANDBOXED IFRAME SAFE)
+         ========================================================================== */
+      const STORAGE_PAGE_KEY = "vidhi_letter_page_v6";
+
+      function safeGetStorage(key) {
+        try {
+          return window.localStorage.getItem(key);
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function safeSetStorage(key, val) {
+        try {
+          window.localStorage.setItem(key, String(val));
+        } catch (_) {}
+      }
+
+      /* ==========================================================================
+         APP STATE & DOM REFERENCES
+         ========================================================================== */
+      const state = {
+        stage: "opening", // "opening" | "letterbook"
+        currentPage: 0,
+        isTurning: false,
+        envelopeUnlocked: false,
+        envelopeOpening: false,
+        audioPlaying: false
+      };
+
+      // Restore saved reading page safely
+      const savedPage = parseInt(safeGetStorage(STORAGE_PAGE_KEY), 10);
+      if (!Number.isNaN(savedPage) && savedPage >= 0 && savedPage <= CONFIG.pages.length) {
+        state.currentPage = savedPage;
+      }
+
+      const audioToggleBtn = document.getElementById("audioToggleBtn");
+      const audioIconMuted = document.getElementById("audioIconMuted");
+      const audioIconPlaying = document.getElementById("audioIconPlaying");
+      const audioLabel = document.getElementById("audioLabel");
+
+      const openingStage = document.getElementById("openingStage");
+      const openingMessageEl = document.getElementById("openingMessageEl");
+      const openingHintEl = document.getElementById("openingHintEl");
+      const envelopeLabelEl = document.getElementById("envelopeLabelEl");
+      const envelopeBtn = document.getElementById("envelopeBtn");
+      const tapToOpenHint = document.getElementById("tapToOpenHint");
+      const clearLeavesBtn = document.getElementById("clearLeavesBtn");
+
+      const letterbookStage = document.getElementById("letterbookStage");
+      const bookViewport = document.getElementById("bookViewport");
+      const activeSheet = document.getElementById("activeSheet");
+      const activeSheetBody = document.getElementById("activeSheetBody");
+      const activeSheetFooter = document.getElementById("activeSheetFooter");
+      const underSheetBody = document.getElementById("underSheetBody");
+      const underSheetFooter = document.getElementById("underSheetFooter");
+      const sheetTurnShadow = document.getElementById("sheetTurnShadow");
+      const prevPageBtn = document.getElementById("prevPageBtn");
+      const nextPageBtn = document.getElementById("nextPageBtn");
+      const navCounter = document.getElementById("navCounter");
+
+      const bgAudio = document.getElementById("bgAudio");
+      const toastEl = document.getElementById("toastEl");
+
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("is-visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("is-visible"), 2600);
+      }
+
+      function getTotalPages() {
+        return CONFIG.pages.length + 1; // +1 for Final Video Page (Page 11)
+      }
+
+      function syncOpeningTexts() {
+        openingMessageEl.textContent = CONFIG.openingMessage;
+        openingHintEl.textContent = CONFIG.openingHint;
+        envelopeLabelEl.textContent = CONFIG.envelopeLabel;
+      }
+
+      /* ==========================================================================
+         1. AMBIENT FLOATING DUST MOTES (LIGHTWEIGHT CANVAS)
+         ========================================================================== */
+      const dustCanvas = document.getElementById("dustCanvas");
+      const dustCtx = dustCanvas.getContext("2d");
+      let dustMotes = [];
+
+      function resizeDustCanvas() {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        dustCanvas.width = w;
+        dustCanvas.height = h;
+        if (dustMotes.length === 0) {
+          const count = Math.min(34, Math.floor((w * h) / 28000) + 14);
+          for (let i = 0; i < count; i++) {
+            dustMotes.push({
+              x: Math.random() * w,
+              y: Math.random() * h,
+              r: 0.7 + Math.random() * 1.6,
+              vx: (Math.random() - 0.5) * 0.16,
+              vy: -0.08 - Math.random() * 0.18,
+              alpha: 0.12 + Math.random() * 0.3
+            });
+          }
+        }
+      }
+
+      function animateDust() {
+        const w = dustCanvas.width;
+        const h = dustCanvas.height;
+        dustCtx.clearRect(0, 0, w, h);
+        for (let i = 0; i < dustMotes.length; i++) {
+          const m = dustMotes[i];
+          m.x += m.vx;
+          m.y += m.vy;
+          if (m.y < -6) { m.y = h + 6; m.x = Math.random() * w; }
+          if (m.x < -6) m.x = w + 6;
+          if (m.x > w + 6) m.x = -6;
+          dustCtx.beginPath();
+          dustCtx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+          dustCtx.fillStyle = `rgba(246, 214, 162, ${m.alpha})`;
+          dustCtx.fill();
+        }
+        requestAnimationFrame(animateDust);
+      }
+
+      /* ==========================================================================
+         2. FULL-SCREEN 60FPS AUTUMN LEAVES CARPET (PRE-RENDERED OFFSCREEN SPRITES)
+         ========================================================================== */
+      const leavesCanvas = document.getElementById("leavesCanvas");
+      const leavesCtx = leavesCanvas.getContext("2d");
+      let leavesWidth = window.innerWidth;
+      let leavesHeight = window.innerHeight;
+      let leaves = [];
+      let leafSprites = [];
+      let pointerActive = false;
+      let lastPointerX = 0;
+      let lastPointerY = 0;
+
+      const LEAF_PALETTES = [
+        ["#8d3221", "#5d1e13", "#b85032"], // deep russet
+        ["#a94424", "#6e2915", "#d46a38"], // burnt sienna
+        ["#78271b", "#4c1710", "#a13d2a"], // autumn crimson-brown
+        ["#b86526", "#7c3f14", "#df8e3d"], // warm amber
+        ["#944925", "#5c2b14", "#be6e3b"], // copper chestnut
+        ["#6a311c", "#421c10", "#8e482b"]  // antique oak brown
+      ];
+
+      function createLeafSprite(type, palette) {
+        const size = 140;
+        const c = document.createElement("canvas");
+        c.width = size;
+        c.height = size;
+        const ctx = c.getContext("2d");
+        ctx.translate(size / 2, size / 2);
+
+        const grad = ctx.createLinearGradient(-44, -44, 44, 44);
+        grad.addColorStop(0, palette[2]);
+        grad.addColorStop(0.52, palette[0]);
+        grad.addColorStop(1, palette[1]);
+
+        ctx.save();
+        ctx.shadowColor = "rgba(10, 4, 2, 0.45)";
+        ctx.shadowBlur = 10;
+        ctx.shadowOffsetX = 3;
+        ctx.shadowOffsetY = 5;
+        ctx.fillStyle = grad;
+        ctx.strokeStyle = "rgba(38, 14, 7, 0.42)";
+        ctx.lineWidth = 1.4;
+
+        ctx.beginPath();
+        if (type === 0) {
+          // Maple-inspired 5-lobe leaf
+          ctx.moveTo(0, 44);
+          ctx.quadraticCurveTo(-8, 22, -32, 26);
+          ctx.quadraticCurveTo(-24, 8, -46, -4);
+          ctx.quadraticCurveTo(-24, -12, -26, -34);
+          ctx.quadraticCurveTo(-8, -22, 0, -48);
+          ctx.quadraticCurveTo(8, -22, 26, -34);
+          ctx.quadraticCurveTo(24, -12, 46, -4);
+          ctx.quadraticCurveTo(24, 8, 32, 26);
+          ctx.quadraticCurveTo(8, 22, 0, 44);
+        } else if (type === 1) {
+          // Oak-inspired lobed leaf
+          ctx.moveTo(0, 46);
+          ctx.bezierCurveTo(-18, 36, -26, 20, -18, 10);
+          ctx.bezierCurveTo(-34, 6, -36, -12, -20, -18);
+          ctx.bezierCurveTo(-28, -32, -14, -46, 0, -48);
+          ctx.bezierCurveTo(14, -46, 28, -32, 20, -18);
+          ctx.bezierCurveTo(36, -12, 34, 6, 18, 10);
+          ctx.bezierCurveTo(26, 20, 18, 36, 0, 46);
+        } else if (type === 2) {
+          // Elm / pointed autumn leaf
+          ctx.moveTo(0, 46);
+          ctx.bezierCurveTo(-34, 24, -36, -18, 0, -48);
+          ctx.bezierCurveTo(36, -18, 34, 24, 0, 46);
+        } else {
+          // Birch / heart-tapered leaf
+          ctx.moveTo(0, 42);
+          ctx.bezierCurveTo(-38, 34, -36, -12, 0, -46);
+          ctx.bezierCurveTo(36, -12, 38, 34, 0, 42);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+
+        // Central vein & side veins
+        ctx.strokeStyle = "rgba(42, 16, 8, 0.36)";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(0, 52);
+        ctx.lineTo(0, -36);
+        ctx.stroke();
+
+        ctx.lineWidth = 1;
+        for (let v = -20; v <= 18; v += 12) {
+          ctx.beginPath();
+          ctx.moveTo(0, v);
+          ctx.lineTo(-16, v - 10);
+          ctx.moveTo(0, v);
+          ctx.lineTo(16, v - 10);
+          ctx.stroke();
+        }
+        return c;
+      }
+
+      function initLeafSprites() {
+        leafSprites = [];
+        for (let t = 0; t < 4; t++) {
+          for (let p = 0; p < LEAF_PALETTES.length; p++) {
+            leafSprites.push(createLeafSprite(t, LEAF_PALETTES[p]));
+          }
+        }
+      }
+
+      function resizeLeavesCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        leavesWidth = window.innerWidth;
+        leavesHeight = window.innerHeight;
+        leavesCanvas.width = Math.floor(leavesWidth * dpr);
+        leavesCanvas.height = Math.floor(leavesHeight * dpr);
+        leavesCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function scatterFullScreenLeaves() {
+        state.envelopeUnlocked = false;
+        state.envelopeOpening = false;
+        envelopeBtn.classList.remove("is-ready", "is-opening");
+        tapToOpenHint.classList.remove("is-visible");
+        leavesCanvas.classList.remove("is-pass-through");
+        leavesCanvas.style.opacity = "1";
+        openingHintEl.style.opacity = "1";
+
+        leaves = [];
+        const cols = 11;
+        const rows = 11;
+        const cellW = leavesWidth / cols;
+        const cellH = leavesHeight / rows;
+
+        // 121 dense edge-to-edge carpet leaves
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            leaves.push({
+              x: (c + 0.5) * cellW + (Math.random() - 0.5) * cellW * 0.95,
+              y: (r + 0.5) * cellH + (Math.random() - 0.5) * cellH * 0.95,
+              vx: 0,
+              vy: 0,
+              angle: Math.random() * Math.PI * 2,
+              vAngle: 0,
+              scale: 0.92 + Math.random() * 0.62,
+              spriteIdx: Math.floor(Math.random() * leafSprites.length),
+              alpha: 1
+            });
+          }
+        }
+
+        // 36 extra leaves mounded over the central envelope zone
+        const cx = leavesWidth / 2;
+        const cy = leavesHeight / 2;
+        const spreadX = Math.min(leavesWidth * 0.4, 210);
+        const spreadY = Math.min(leavesHeight * 0.24, 145);
+        for (let i = 0; i < 36; i++) {
+          leaves.push({
+            x: cx + (Math.random() - 0.5) * spreadX * 2,
+            y: cy + (Math.random() - 0.5) * spreadY * 2,
+            vx: 0,
+            vy: 0,
+            angle: Math.random() * Math.PI * 2,
+            vAngle: 0,
+            scale: 0.95 + Math.random() * 0.58,
+            spriteIdx: Math.floor(Math.random() * leafSprites.length),
+            alpha: 1
+          });
+        }
+      }
+
+      function brushLeavesAt(px, py, dx, dy) {
+        const radius = Math.min(leavesWidth, leavesHeight) * 0.21;
+        const rSq = radius * radius;
+        for (let i = 0; i < leaves.length; i++) {
+          const lf = leaves[i];
+          const ox = lf.x - px;
+          const oy = lf.y - py;
+          const distSq = ox * ox + oy * oy;
+          if (distSq < rSq) {
+            const dist = Math.sqrt(distSq) || 1;
+            const strength = (1 - dist / radius) * 1.15;
+            lf.vx += (ox / dist) * 7.5 * strength + dx * 0.42 * strength;
+            lf.vy += (oy / dist) * 7.5 * strength + dy * 0.42 * strength;
+            lf.vAngle += ((Math.random() - 0.5) * 0.16 + (dx - dy) * 0.004) * strength;
+          }
+        }
+      }
+
+      function checkEnvelopeCleared() {
+        if (state.envelopeUnlocked) return;
+        const cx = leavesWidth / 2;
+        const cy = leavesHeight / 2;
+        const zoneW = Math.min(leavesWidth * 0.36, 175);
+        const zoneH = Math.min(leavesHeight * 0.18, 108);
+        let coveringCount = 0;
+        for (let i = 0; i < leaves.length; i++) {
+          const lf = leaves[i];
+          if (lf.alpha > 0.25 && Math.abs(lf.x - cx) < zoneW && Math.abs(lf.y - cy) < zoneH) {
+            coveringCount++;
+          }
+        }
+        if (coveringCount <= 12) {
+          unlockEnvelope();
+        }
+      }
+
+      function unlockEnvelope() {
+        if (state.envelopeUnlocked) return;
+        state.envelopeUnlocked = true;
+        leavesCanvas.classList.add("is-pass-through");
+        envelopeBtn.classList.add("is-ready");
+        tapToOpenHint.classList.add("is-visible");
+        openingHintEl.style.opacity = "0";
+      }
+
+      function clearAllLeavesSmoothly() {
+        const cx = leavesWidth / 2;
+        const cy = leavesHeight / 2;
+        for (let i = 0; i < leaves.length; i++) {
+          const lf = leaves[i];
+          const ang = Math.atan2(lf.y - cy, lf.x - cx) + (Math.random() - 0.5) * 0.4;
+          const spd = 14 + Math.random() * 14;
+          lf.vx = Math.cos(ang) * spd;
+          lf.vy = Math.sin(ang) * spd;
+          lf.vAngle = (Math.random() - 0.5) * 0.22;
+        }
+        unlockEnvelope();
+      }
+
+      function animateLeaves() {
+        if (state.stage === "opening") {
+          leavesCtx.clearRect(0, 0, leavesWidth, leavesHeight);
+          for (let i = 0; i < leaves.length; i++) {
+            const lf = leaves[i];
+            lf.x += lf.vx;
+            lf.y += lf.vy;
+            lf.angle += lf.vAngle;
+            lf.vx *= 0.92;
+            lf.vy *= 0.92;
+            lf.vAngle *= 0.92;
+
+            // Fade out leaves pushed far off-screen
+            if (lf.x < -120 || lf.x > leavesWidth + 120 || lf.y < -120 || lf.y > leavesHeight + 120) {
+              lf.alpha = Math.max(0, lf.alpha - 0.04);
+            }
+            if (lf.alpha <= 0.01) continue;
+
+            const sprite = leafSprites[lf.spriteIdx];
+            const drawSize = 112 * lf.scale;
+            leavesCtx.save();
+            leavesCtx.globalAlpha = lf.alpha;
+            leavesCtx.translate(lf.x, lf.y);
+            leavesCtx.rotate(lf.angle);
+            leavesCtx.drawImage(sprite, -drawSize / 2, -drawSize / 2, drawSize, drawSize);
+            leavesCtx.restore();
+          }
+        }
+        requestAnimationFrame(animateLeaves);
+      }
+
+      // Pointer & Touch listeners for brushing leaves
+      leavesCanvas.addEventListener("pointerdown", (e) => {
+        pointerActive = true;
+        lastPointerX = e.clientX;
+        lastPointerY = e.clientY;
+        brushLeavesAt(e.clientX, e.clientY, 0, 0);
+        checkEnvelopeCleared();
+      });
+
+      leavesCanvas.addEventListener("pointermove", (e) => {
+        if (!pointerActive && e.pointerType === "touch") return;
+        const dx = e.clientX - lastPointerX;
+        const dy = e.clientY - lastPointerY;
+        lastPointerX = e.clientX;
+        lastPointerY = e.clientY;
+        if (pointerActive || Math.hypot(dx, dy) > 1.5) {
+          brushLeavesAt(e.clientX, e.clientY, dx, dy);
+          checkEnvelopeCleared();
+        }
+      });
+
+      window.addEventListener("pointerup", () => { pointerActive = false; });
+      window.addEventListener("pointercancel", () => { pointerActive = false; });
+
+      clearLeavesBtn.addEventListener("click", clearAllLeavesSmoothly);
+
+      // Envelope open transition
+      envelopeBtn.addEventListener("click", () => {
+        if (state.envelopeOpening) return;
+        state.envelopeOpening = true;
+        envelopeBtn.classList.remove("is-ready");
+        envelopeBtn.classList.add("is-opening");
+        tapToOpenHint.classList.remove("is-visible");
+
+        setTimeout(() => {
+          openingStage.classList.add("is-hidden");
+          letterbookStage.classList.remove("is-hidden");
+          state.stage = "letterbook";
+          renderActiveAndNav();
+        }, 920);
+      });
+
+      /* ==========================================================================
+         3. PARCHMENT PAGE RENDERER & LIVE 3D FINGER-TRACKING SWIPE ENGINE
+         ========================================================================== */
+      function buildVideoPlaceholderHtml() {
+        return `
+          <div class="unexposed-plate">
+            <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><polygon points="10 9 15 12 10 15 10 9"/></svg>
+            <div class="unexposed-plate-text">Place <code>VID_20260915_112513762.mp4</code> in the same folder</div>
+          </div>
+        `;
+      }
+
+      function populateSheetDOM(bodyEl, footerEl, pageIndex) {
+        const total = getTotalPages();
+        bodyEl.innerHTML = "";
+        bodyEl.scrollTop = 0;
+        footerEl.textContent = `${pageIndex + 1} / ${total}`;
+
+        const isFinal = pageIndex === CONFIG.pages.length;
+        if (!isFinal) {
+          const pageObj = CONFIG.pages[pageIndex] || { heading: "", paragraphs: [] };
+          const wrap = document.createElement("div");
+          wrap.className = "letter-paragraphs";
+
+          if (pageObj.heading && pageObj.heading.trim()) {
+            const h = document.createElement("div");
+            h.className = "letter-section-heading";
+            h.textContent = pageObj.heading;
+            wrap.appendChild(h);
+          }
+
+          pageObj.paragraphs.forEach((txt) => {
+            if (!txt || !txt.trim()) return;
+            const p = document.createElement("p");
+            p.textContent = txt;
+            wrap.appendChild(p);
+          });
+          bodyEl.appendChild(wrap);
+        } else {
+          const fp = CONFIG.finalPage;
+          const wrap = document.createElement("div");
+          wrap.className = "final-page-content";
+
+          const polaroid = document.createElement("div");
+          polaroid.className = "final-polaroid";
+
+          const frame = document.createElement("div");
+          frame.className = "final-video-frame";
+
+          const video = document.createElement("video");
+          video.playsInline = true;
+          video.setAttribute("playsinline", "");
+          video.setAttribute("webkit-playsinline", "");
+          video.preload = "metadata";
+          video.loop = true;
+
+          // Multi-source HTML5 <source> elements for GitHub Pages / Netlify reliability
+          CONFIG.videoSources.forEach((src) => {
+            const sourceEl = document.createElement("source");
+            sourceEl.src = src;
+            sourceEl.type = "video/mp4";
+            video.appendChild(sourceEl);
+          });
+
+          const controlsBar = document.createElement("div");
+          controlsBar.className = "video-controls-bar";
+
+          const playBtn = document.createElement("button");
+          playBtn.type = "button";
+          playBtn.className = "video-play-btn";
+          playBtn.setAttribute("aria-label", "Play or pause video");
+          playBtn.innerHTML = `<svg viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>`;
+
+          const muteBtn = document.createElement("button");
+          muteBtn.type = "button";
+          muteBtn.className = "video-mute-btn";
+          muteBtn.setAttribute("aria-label", "Mute or unmute video");
+          muteBtn.innerHTML = `<svg viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>`;
+
+          const syncPlayUI = () => {
+            if (video.paused) {
+              controlsBar.classList.remove("is-playing");
+              playBtn.innerHTML = `<svg viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>`;
+            } else {
+              controlsBar.classList.add("is-playing");
+              playBtn.innerHTML = `<svg viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>`;
+            }
+          };
+
+          const toggleVideoPlay = (e) => {
+            e.stopPropagation();
+            if (video.paused) {
+              video.play().then(syncPlayUI).catch(() => {});
+            } else {
+              video.pause();
+              syncPlayUI();
+            }
+          };
+
+          playBtn.addEventListener("click", toggleVideoPlay);
+          video.addEventListener("click", toggleVideoPlay);
+          video.addEventListener("play", syncPlayUI);
+          video.addEventListener("pause", syncPlayUI);
+
+          muteBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            video.muted = !video.muted;
+            muteBtn.innerHTML = video.muted
+              ? `<svg viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`
+              : `<svg viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>`;
+          });
+
+          // JS fallback: only show placeholder if all <source> elements fail
+          const lastSource = video.querySelector("source:last-of-type");
+          const showFallbackPlate = () => {
+            frame.innerHTML = buildVideoPlaceholderHtml();
+          };
+          if (lastSource) {
+            lastSource.addEventListener("error", showFallbackPlate);
+          }
+          video.addEventListener("error", showFallbackPlate);
+
+          controlsBar.appendChild(playBtn);
+          frame.append(video, controlsBar, muteBtn);
+
+          const bottomNote = document.createElement("div");
+          bottomNote.className = "polaroid-bottom-note";
+
+          const closingLine = document.createElement("div");
+          closingLine.className = "polaroid-closing-line";
+          closingLine.textContent = fp.closingLine;
+
+          const sig = document.createElement("div");
+          sig.className = "polaroid-signature";
+          sig.textContent = fp.signature;
+
+          bottomNote.append(closingLine, sig);
+          polaroid.append(frame, bottomNote);
+
+          const foldBtn = document.createElement("button");
+          foldBtn.type = "button";
+          foldBtn.className = "fold-back-btn";
+          foldBtn.textContent = "Return to the autumn leaves";
+          foldBtn.addEventListener("click", () => {
+            letterbookStage.classList.add("is-hidden");
+            openingStage.classList.remove("is-hidden");
+            state.stage = "opening";
+            scatterFullScreenLeaves();
+          });
+
+          wrap.append(polaroid, foldBtn);
+          bodyEl.appendChild(wrap);
+        }
+      }
+
+      function renderActiveAndNav() {
+        const total = getTotalPages();
+        if (state.currentPage >= total) state.currentPage = total - 1;
+        if (state.currentPage < 0) state.currentPage = 0;
+
+        populateSheetDOM(activeSheetBody, activeSheetFooter, state.currentPage);
+        activeSheet.style.transition = "none";
+        activeSheet.style.transform = "rotateY(0deg)";
+        sheetTurnShadow.style.opacity = "0";
+
+        prevPageBtn.disabled = state.currentPage === 0;
+        nextPageBtn.disabled = state.currentPage === total - 1;
+        navCounter.textContent = `${state.currentPage + 1} / ${total}`;
+        safeSetStorage(STORAGE_PAGE_KEY, state.currentPage);
+      }
+
+      function turnToPage(direction) {
+        if (state.isTurning) return;
+        const total = getTotalPages();
+        const target = state.currentPage + direction;
+        if (target < 0 || target >= total) return;
+
+        state.isTurning = true;
+        populateSheetDOM(underSheetBody, underSheetFooter, target);
+
+        if (direction === 1) {
+          // Flip current sheet away to the left
+          activeSheet.style.transformOrigin = "left center";
+          activeSheet.style.transition = "transform 0.56s var(--ease-paper)";
+          sheetTurnShadow.style.transition = "opacity 0.56s ease";
+          requestAnimationFrame(() => {
+            activeSheet.style.transform = "rotateY(-108deg)";
+            sheetTurnShadow.style.opacity = "0.72";
+          });
+          setTimeout(() => {
+            state.currentPage = target;
+            renderActiveAndNav();
+            state.isTurning = false;
+          }, 560);
+        } else {
+          // Bring previous sheet back from the left
+          populateSheetDOM(underSheetBody, underSheetFooter, state.currentPage);
+          populateSheetDOM(activeSheetBody, activeSheetFooter, target);
+          activeSheet.style.transformOrigin = "left center";
+          activeSheet.style.transition = "none";
+          activeSheet.style.transform = "rotateY(-102deg)";
+          sheetTurnShadow.style.transition = "none";
+          sheetTurnShadow.style.opacity = "0.68";
+
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              activeSheet.style.transition = "transform 0.54s var(--ease-paper)";
+              sheetTurnShadow.style.transition = "opacity 0.54s ease";
+              activeSheet.style.transform = "rotateY(0deg)";
+              sheetTurnShadow.style.opacity = "0";
+            });
+          });
+          setTimeout(() => {
+            state.currentPage = target;
+            renderActiveAndNav();
+            state.isTurning = false;
+          }, 550);
+        }
+      }
+
+      prevPageBtn.addEventListener("click", () => turnToPage(-1));
+      nextPageBtn.addEventListener("click", () => turnToPage(1));
+
+      window.addEventListener("keydown", (e) => {
+        if (state.stage !== "letterbook") return;
+        if (e.key === "ArrowRight") turnToPage(1);
+        if (e.key === "ArrowLeft") turnToPage(-1);
+      });
+
+      // Live finger-tracking horizontal swipe with smart vertical-scroll locking
+      let swipeStartX = 0;
+      let swipeStartY = 0;
+      let swipeAxis = null; // "x" | "y" | null
+      let swipeDir = 0;
+      let swipeDeltaX = 0;
+
+      activeSheet.addEventListener("touchstart", (e) => {
+        if (state.isTurning || e.touches.length !== 1) return;
+        swipeStartX = e.touches[0].clientX;
+        swipeStartY = e.touches[0].clientY;
+        swipeAxis = null;
+        swipeDir = 0;
+        swipeDeltaX = 0;
+      }, { passive: true });
+
+      activeSheet.addEventListener("touchmove", (e) => {
+        if (state.isTurning || e.touches.length !== 1) return;
+        const dx = e.touches[0].clientX - swipeStartX;
+        const dy = e.touches[0].clientY - swipeStartY;
+
+        if (!swipeAxis) {
+          if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+          if (Math.abs(dx) > Math.abs(dy) * 1.25) {
+            swipeAxis = "x";
+            const total = getTotalPages();
+            if (dx < 0 && state.currentPage < total - 1) {
+              swipeDir = 1;
+              populateSheetDOM(underSheetBody, underSheetFooter, state.currentPage + 1);
+            } else if (dx > 0 && state.currentPage > 0) {
+              swipeDir = -1;
+              populateSheetDOM(underSheetBody, underSheetFooter, state.currentPage - 1);
+            } else {
+              swipeDir = 0;
+            }
+          } else {
+            swipeAxis = "y";
+            return;
+          }
+        }
+
+        if (swipeAxis === "x" && swipeDir !== 0) {
+          e.preventDefault();
+          swipeDeltaX = dx;
+          const width = bookViewport.clientWidth || 340;
+          const progress = Math.min(1, Math.max(0, Math.abs(dx) / (width * 0.85)));
+          activeSheet.style.transition = "none";
+          sheetTurnShadow.style.transition = "none";
+
+          if (swipeDir === 1 && dx < 0) {
+            activeSheet.style.transformOrigin = "left center";
+            activeSheet.style.transform = `rotateY(${-progress * 96}deg)`;
+            sheetTurnShadow.style.opacity = String(progress * 0.65);
+          } else if (swipeDir === -1 && dx > 0) {
+            activeSheet.style.transformOrigin = "right center";
+            activeSheet.style.transform = `rotateY(${progress * 32}deg)`;
+            sheetTurnShadow.style.opacity = String(progress * 0.35);
+          }
+        }
+      }, { passive: false });
+
+      activeSheet.addEventListener("touchend", () => {
+        if (swipeAxis !== "x" || swipeDir === 0 || state.isTurning) {
+          swipeAxis = null;
+          return;
+        }
+        const threshold = 58;
+        if (swipeDir === 1 && swipeDeltaX < -threshold) {
+          state.isTurning = true;
+          activeSheet.style.transition = "transform 0.36s var(--ease-paper)";
+          sheetTurnShadow.style.transition = "opacity 0.36s ease";
+          activeSheet.style.transform = "rotateY(-108deg)";
+          sheetTurnShadow.style.opacity = "0.72";
+          setTimeout(() => {
+            state.currentPage += 1;
+            renderActiveAndNav();
+            state.isTurning = false;
+          }, 360);
+        } else if (swipeDir === -1 && swipeDeltaX > threshold) {
+          turnToPage(-1);
+        } else {
+          // Snap back smoothly
+          activeSheet.style.transition = "transform 0.28s var(--ease-paper)";
+          sheetTurnShadow.style.transition = "opacity 0.28s ease";
+          activeSheet.style.transform = "rotateY(0deg)";
+          sheetTurnShadow.style.opacity = "0";
+        }
+        swipeAxis = null;
+        swipeDir = 0;
+      });
+
+      /* ==========================================================================
+         4. AMBIENT AUDIO — "COMING UP ROSES" (STRICTLY NO AUTOPLAY)
+         ========================================================================== */
+      function updateAudioUI() {
+        audioToggleBtn.setAttribute("aria-pressed", String(state.audioPlaying));
+        audioIconMuted.style.display = state.audioPlaying ? "none" : "block";
+        audioIconPlaying.style.display = state.audioPlaying ? "block" : "none";
+        audioLabel.textContent = state.audioPlaying ? "Playing" : `♪ ${CONFIG.audioTitle}`;
+      }
+
+      function fadeInAudio(audioEl, targetVol = 0.48, durationMs = 1100) {
+        audioEl.volume = 0.02;
+        const steps = 18;
+        const stepMs = durationMs / steps;
+        const delta = (targetVol - 0.02) / steps;
+        let i = 0;
+        const timer = setInterval(() => {
+          i++;
+          if (i >= steps || audioEl.paused) {
+            audioEl.volume = targetVol;
+            clearInterval(timer);
+          } else {
+            audioEl.volume = Math.min(targetVol, audioEl.volume + delta);
+          }
+        }, stepMs);
+      }
+
+      bgAudio.addEventListener("timeupdate", () => {
+        const start = Number(CONFIG.audioLoopStart) || 0;
+        const end = Number(CONFIG.audioLoopEnd) || 0;
+        if (end > start && bgAudio.currentTime >= end) {
+          bgAudio.currentTime = start;
+        }
+      });
+
+      bgAudio.addEventListener("ended", () => {
+        const start = Number(CONFIG.audioLoopStart) || 0;
+        bgAudio.currentTime = start;
+        bgAudio.play().catch(() => {});
+      });
+
+      audioToggleBtn.addEventListener("click", () => {
+        if (!state.audioPlaying) {
+          const start = Number(CONFIG.audioLoopStart) || 0;
+          if (start > 0 && bgAudio.currentTime < start) {
+            try { bgAudio.currentTime = start; } catch (_) {}
+          }
+          bgAudio.play().then(() => {
+            fadeInAudio(bgAudio);
+            state.audioPlaying = true;
+            updateAudioUI();
+          }).catch(() => {
+            showToast("Place coming_up_roses_outro.mp3 in the same folder");
+          });
+        } else {
+          bgAudio.pause();
+          state.audioPlaying = false;
+          updateAudioUI();
+        }
+      });
+
+      /* ==========================================================================
+         5. BOOTSTRAP ON LOAD & RESIZE
+         ========================================================================== */
+      function init() {
+        syncOpeningTexts();
+        updateAudioUI();
+
+        resizeDustCanvas();
+        initLeafSprites();
+        resizeLeavesCanvas();
+        scatterFullScreenLeaves();
+
+        animateDust();
+        animateLeaves();
+
+        // Show discreet "Clear leaves" link after 3.5s for accessibility
+        setTimeout(() => {
+          clearLeavesBtn.classList.add("is-visible");
+        }, 3500);
+      }
+
+      window.addEventListener("resize", () => {
+        resizeDustCanvas();
+        resizeLeavesCanvas();
+        if (state.stage === "opening" && !state.envelopeUnlocked) {
+          scatterFullScreenLeaves();
+        }
+      });
+
+      if (document.readyState === "loading") {
+        window.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
